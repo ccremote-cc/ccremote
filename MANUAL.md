@@ -464,7 +464,7 @@ Browse projects and conversations across multiple computers (including servers a
 - Authorized phones and browsers show the approval popup within seconds; Android notifies via system notification when backgrounded.
 - **"Allow computers on the same account to join sidebar without approval"** is off by default.
 - Joined computers must be signed in with an active remote address.
-- One offline computer never blocks others; if the last entry computer sleeps, CCRemote switches to another available entry automatically.
+- One offline joined computer never blocks others; on mobile, if your current entry computer goes offline, return to the Devices page to pick another online computer.
 - Enabled by default on desktop; on mobile, pick any entry computer on the Devices page to manage all computers joined to that host's sidebar.
 - Terminal, Git, and Files panels for other joined computers are not yet provided.
 

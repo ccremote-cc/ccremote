@@ -43,10 +43,10 @@ Click the top-bar **Model / Access** cards anytime to switch models, reasoning e
 </p>
 
 ### 2. Unified Multi-Machine Workspace *(Live on Desktop & Mobile)*
-Enabled by default on Desktop and available on iPhone / Android from any entry host: view and use projects, general chats, and recent conversations across all your Windows workstations, WSL distros, Mac minis, and Linux headless servers inside one unified sidebar and global search. If your last entry computer is asleep, the app automatically connects through another online host — and an offline machine never blocks your active ones.
+Enabled by default on Desktop and available on iPhone / Android from any entry host: view and use projects, general chats, and recent conversations across all your Windows workstations, WSL distros, Mac minis, and Linux headless servers inside one unified sidebar and global search. An offline joined machine never blocks your active ones, and on mobile you can return to the Devices page to switch to another online entry computer at any time.
 
 <p align="center">
-  <img src="./assets/feature-2-multi-machine.webp" width="92%" alt="Unified Multi-Machine Workspace on Mobile" />
+  <img src="./assets/feature-2-multi-machine.webp" width="92%" alt="Unified Multi-Machine Workspace" />
 </p>
 
 ### 3. Speak-as-You-Type Local Streaming Voice Input
