@@ -1,6 +1,6 @@
 # <img src="./assets/ccremote-icon.png" alt="CCRemote" width="36" align="absmiddle" /> CCRemote
 
-**简体中文** | [English](./README.en.md) · [官方网站](https://ccremote.cc) · [功能手册](./MANUAL.zh-CN.md) · [版本发布](https://github.com/ccremote-cc/ccremote/releases) · [提交问题反馈](https://github.com/ccremote-cc/ccremote/issues/new/choose)
+**简体中文** | [English](./README.en.md) · [官方网站](https://ccremote.cc) · [自建与直连](https://ccremote.cc/self-host/) · [功能手册](./MANUAL.zh-CN.md) · [AI 文档索引 (llms.txt)](https://ccremote.cc/llms.txt) · [版本发布](https://github.com/ccremote-cc/ccremote/releases) · [问题反馈](https://github.com/ccremote-cc/ccremote/issues/new/choose)
 
 ### **一处配置，处处可用 —— 跨机调用远端 Agent，多机多 Agent 自动协同。**
 
@@ -40,8 +40,8 @@
   <img src="./assets/feature-1-model-branch.zh-CN.webp" width="92%" alt="对话中切换模型与历史编辑分支切换模型演示" />
 </p>
 
-### 2. 多机合并工作区 *（手机端已支持，其他端即将开放）*
-在 iPhone / Android 手机端开启「**多机工作区**」后，无需在设备列表间来回切换：同一个侧栏与「近期对话 / 全局搜索」直接汇总你名下所有 Windows 主力机、WSL 环境、Mac mini 与 Linux 常驻服务器上的项目和对话。上次连接的入口电脑休眠离线时自动切换可用入口，单台机器离线绝不阻塞其他电脑正常新建与发送。
+### 2. 多机合并工作区 *（桌面端默认开启 · 手机端同步支持）*
+电脑版默认常开「**多机工作区**」，iPhone / Android 手机端从设备页选择任一入口电脑进入后同样可用：同一个侧栏与「近期对话 / 全局搜索」直接汇总你名下所有 Windows 主力机、WSL 环境、Mac mini 与 Linux 常驻服务器上的项目和对话。上次连接的入口电脑休眠离线时自动切换可用入口，单台机器离线绝不阻塞其他电脑正常新建与发送。
 
 <p align="center">
   <img src="./assets/feature-2-multi-machine.zh-CN.webp" width="92%" alt="手机端多机合并工作区演示" />
@@ -84,7 +84,7 @@ Agent 正在执行长任务时无需苦等或强制中断重来：继续发送�
 > 📖 全部功能的入口、用法与限制见 **[功能手册](./MANUAL.zh-CN.md)**；也可以把手册链接发给任意 AI 助手，直接问「CCRemote 怎么……」。
 
 ### 开发中 · Roadmap
-- `[手机端已上线 · 桌面端即将开放]` **桌面端多机合并工作区**：在电脑版单一侧栏同时挂载并管理你所有电脑、WSL 与服务器的项目树（当前桌面端处于实验性完善阶段）。
+- `[已正式上线]` **桌面端与手机端多机合并工作区**：电脑版默认常开，手机端同步支持，在一个侧栏统一管理所有电脑、WSL 与服务器的项目和通用对话。
 - `[开发中]` **无界面开发机公网一行安装脚本**：通过 `dl.ccremote.cc` 签名通道提供 Linux / macOS `ccremote-node` 一行命令安装与升级（当前已提供含 SHA-256 校验的离线安装包）。
 
 ---
@@ -97,13 +97,35 @@ Agent 正在执行长任务时无需苦等或强制中断重来：继续发送�
 
 1. **局域网加密直连（同 Wi-Fi / 办公内网 · 零服务器费用）**：电脑端打开「**设置 → 设备与连接**」展示一次性配对二维码（默认端口 `18875`），手机 App 扫码完成双向加密认证，同网打开即连。
 2. **Tailscale 免费直连（外出跨网络 · 零服务器费用）**：两端登录同一免费 Tailscale 账号，主机开启 `tailscale serve --bg http://127.0.0.1:18874`（无界面节点默认 `18876`），手机填入 `ts.net` 地址配对即可跨网端到端直连。
-3. **官方中继免费体验与企业 Docker 私有化自建**：个人用户可在客户端内直接免费体验官方中继，免配置、免公网 IP 直接可用；企业团队可通过 Docker 在自有内网一键自建连接网关与账号服务，研发数据不出企业边界。
+3. **官方中继免费体验与企业 Docker 私有化部署**：个人用户可在电脑版、Android App 或已连上主机的网页/iOS 内直接免费注册体验官方中继，免配置、免公网 IP 直接可用；企业团队可在自有内网私有化部署连接网关与账号服务（非公开镜像，需发邮件至 `support@ccremote.cc` 评估并获取交付包）。自有 HTTPS 反代最小 Caddy / Nginx 配置与完整部署说明见 **[自建与直连指南](https://ccremote.cc/self-host/)**。
+
+---
+
+## 快速部署：按场景看每台设备装什么
+
+CCRemote 区分两类角色：**主机**（保存代码并运行官方 CLI：电脑版或无界面节点 `ccremote-node`）与**控制端**（电脑版自身窗口、Android / iOS App 或浏览器）。不同使用方式的安装清单如下：
+
+| 使用场景 | 主力电脑（放代码） | 远端电脑 / 服务器 | 手机 / 浏览器 | 需要账号吗 |
+| --- | --- | --- | --- | --- |
+| **单台电脑 + 手机**（同 Wi-Fi 或 Tailscale） | 装对应系统 **电脑版** | 不需要 | 装 **Android / iOS** 或浏览器扫码 | 不需要（免费直连） |
+| **出门随时连回电脑**（免配网络） | 装 **电脑版** 并登录 CCRemote 账号 | 不需要 | 装手机 App 或浏览器扫码（局域网与远程自动切换） | 需要（免费开放注册） |
+| **跨机远程对话 & 多机工作区** | 装 **电脑版** 并登录账号 | 装 **电脑版** 或 `ccremote-node`（同账号或加入链接） | 可选；连任一入口电脑即可管理全部机器 | 需要 |
+| **24/7 无界面服务器 / 企业内网** | 可选（桌面 / 手机 / 浏览器皆可操控） | 装离线 `ccremote-node`（企业后端邮件获取 Docker 包） | `ccremote-node pair` 扫码或加入多机侧栏 | 按连接方式可选 |
+
+**5 分钟从零跑通（主力电脑 + 手机）**：
+1. 在存放代码的电脑上安装 **CCRemote 电脑版**（注意架构：Windows / Linux 仅支持 `x64`，macOS 仅支持 Apple Silicon M 系列）。
+2. 侧栏点击「**添加项目**」（Windows 装了 WSL 时也可点「**添加 WSL 项目**」）。
+3. 点击「**新建对话**」→ 点击对应 AI 工具卡片一键安装，再到「**设置 → AI 凭据与用量 → AI 账号**」或在终端登录你自己的官方订阅：
+   - **Claude Code**：内置国内（npmmirror）/ 海外双通道自动竞速，装在 CCRemote 托管目录，支持 WSL 与 C 盘不足自动换盘。
+   - **Codex**：内置双通道自动竞速，装在全局 npm 目录（终端同样可用），支持 WSL 与下载自动换盘。
+   - **Antigravity (`agy`)**：未安装时可点卡片一键安装，**仅走 Google 官方源（无国内镜像）**，由 `agy` 自行后台更新，**不支持 WSL**。
+4. 手机扫码连接：同网直接点侧栏二维码图标（端口 `18875`）；跨网可在「设置 → CCRemote 账号」免费注册，或按 [自建与直连指南](https://ccremote.cc/self-host/) 配置 Tailscale / 自有 HTTPS 反代。
 
 ---
 
 ## 全平台下载
 
-各平台安装包与 `.sha256` 校验文件均发布于 [GitHub Releases](https://github.com/ccremote-cc/ccremote/releases/latest)（国内用户如需直连下载也可访问官网 [ccremote.cc](https://ccremote.cc/#downloads)）。软件不包含模型额度，使用你自己的 Claude Code / Codex / Antigravity 账号，内置官方 CLI 双通道一键下载安装：
+各平台安装包与 `.sha256` 校验文件均发布于 [GitHub Releases](https://github.com/ccremote-cc/ccremote/releases/latest)（国内用户直连下载可访问官网 [ccremote.cc/#downloads](https://ccremote.cc/#downloads)，AI 助手可直接读取 [llms.txt](https://ccremote.cc/llms.txt) 与 [功能手册原文](https://raw.githubusercontent.com/ccremote-cc/ccremote/main/MANUAL.zh-CN.md)）。软件不包含模型额度，使用你自己的 Claude Code / Codex / Antigravity 账号：
 
 | 平台 | GitHub Releases 下载 | 说明 |
 | --- | --- | --- |
@@ -113,13 +135,30 @@ Agent 正在执行长任务时无需苦等或强制中断重来：继续发送�
 | **Android 手机端** | [前往 Releases 下载 `.apk`](https://github.com/ccremote-cc/ccremote/releases/latest) | 支持 Android 8.0+；首次安装需允许「未知来源应用」，装好后支持应用内自动更新 |
 | **iOS 手机端** | [前往 Releases 下载未签名 `.ipa`](https://github.com/ccremote-cc/ccremote/releases/latest) | 未上架 App Store，需 SideStore / AltStore / Sideloadly 自签名安装；也可直接用 iPhone Safari（或添加到主屏幕 PWA）免安装打开电脑地址使用 |
 
-**Linux / macOS 无界面开发机（`ccremote-node`）**：以 `systemd` / `launchd` 系统服务常驻运行官方原生 CLI。公网一行安装脚本上线前，使用离线安装包校验安装：
+**Linux / macOS 无界面开发机（`ccremote-node`）**：支持 Linux `x64`（服务用户 `ccremote`）与 macOS Apple Silicon（隐藏服务用户 `_ccremote`），以 `systemd` / `launchd` 系统服务常驻运行（默认端口 `18876`）。公网一行安装脚本上线前，通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 申请离线安装包后按以下 5 步完成部署：
 
 ```bash
+# 1. 校验并安装（macOS 校验改用 shasum -a 256 -c）
 sha256sum -c ccremote-node-<版本>.tar.gz.sha256
-tar -xzf ccremote-node-<版本>.tar.gz
-sudo ./install.sh
+tar -xzf ccremote-node-<版本>.tar.gz && sudo ./install.sh
+
+# 2. 检查状态（Linux 服务用户为 ccremote，macOS 为 _ccremote）
+sudo -u ccremote ccremote-node status
+sudo -u ccremote ccremote-node doctor
+
+# 3. 接入网络：登录官方账号开通远程，或开启 Tailscale 直连
+sudo -u ccremote ccremote-node account login
+# （Tailscale 直连：tailscale serve --bg http://127.0.0.1:18876）
+
+# 4. 安装 Claude Code（Codex / Antigravity 也可配对后在节点网页界面一键安装并登录）
+sudo -u ccremote ccremote-node claude install
+
+# 5. 生成配对二维码，或允许同账号主机远程调用本节点 Agent
+sudo -u ccremote ccremote-node pair
+sudo -u ccremote ccremote-node peer-agent on
 ```
+
+> 完整 CLI 命令与首次配置细节见 **[功能手册第 20 节](./MANUAL.zh-CN.md#20-无界面节点-ccremote-node)**。
 
 ---
 

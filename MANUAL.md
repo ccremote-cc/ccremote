@@ -66,6 +66,10 @@ Applies to: Stable releases from 2026-12 onward (with default settings across pl
 
 The UI is consistent across platforms; labels like "(desktop only)" note features limited to specific clients.
 
+**Architecture & Official CLI Notes**:
+- Desktop installers currently target Windows `x64`, macOS Apple Silicon (M1+, Intel Mac not supported), and Linux `x64`.
+- After installing Desktop, you can install official CLIs in one click from the New Conversation cards (see [Section 14.3](#143-installing--updating-ai-tools)): Claude Code and Codex race npmmirror & npm registries and support WSL; **Antigravity (`agy`) downloads from Google's official source only (no domestic mirror) and does not run in WSL**. Sign in with your own official subscription under **Settings → AI Credentials & Usage → AI Accounts** or in terminal.
+
 ---
 
 ## 3. Connecting Phones & Browsers
@@ -82,18 +86,19 @@ The UI is consistent across platforms; labels like "(desktop only)" note feature
 1. Sign in to the same Tailscale account on both computer and phone.
 2. Run `tailscale serve --bg http://127.0.0.1:18874` on the computer (use port `18876` for a headless node). The **"Settings → Devices and connections → Free direct connect (Recommended): LAN / Tailscale"** card detects Tailscale and provides a copyable command.
 3. Paste your `https://<machine>.<tailnet>.ts.net` URL into the same card, click **"Save address & generate QR"**, and scan with your phone.
-- You can also enter your own self-hosted HTTPS reverse proxy URL in the same field.
+- You can also enter your own self-hosted HTTPS reverse proxy URL in the same field (copy-ready minimal Caddy & Nginx configs are on the [Self-Hosting Guide](https://ccremote.cc/en/self-host/#reverse-proxy)).
 
 ### 3.3 Managed Remote Connection (Zero Network Setup)
 Connect to your own computer when your phone and computer are on different networks—no public IP or port forwarding required:
-1. On desktop, open **"Settings → CCRemote account"** and select **"Create account"** or **"Sign in"**. Signing in binds the computer to your account and enables a remote address automatically. Account registration is available on desktop or headless nodes only.
+1. Open **"Settings → CCRemote account"** and choose **"Create account"** or **"Sign in"** (registration is supported on Desktop, Android App, and owner Web/iOS sessions connected to a running host; signing in on the host binds that computer to your account and enables a remote address automatically).
 2. Scanning the QR code afterwards uses LAN direct connect on local Wi-Fi and automatically switches to the official managed relay when away.
 - View connection status in **"Settings → Devices and connections → Managed relay (no network setup)"**.
 - LAN and Tailscale direct connections are end-to-end encrypted; the free official managed relay trial uses HTTPS from browser/phone to the gateway and an encrypted tunnel from the gateway to your computer (**not end-to-end encrypted**) and does not store conversation content. Prefer direct connect for highly sensitive projects.
 - One QR scan grants both LAN and remote routes with automatic switching; revoking a device invalidates both routes together.
 
 ### 3.4 Browser
-Open the remote URL from the QR code in a browser, or paste the QR connection payload to authorize. Browsers do not support automatic LAN discovery.
+- When connecting over Tailscale, a custom HTTPS reverse proxy, or the official remote route, open the `https://...` entry URL from the QR code (or paste the QR payload) in your browser to authorize once; you can also install it as a PWA.
+- Browsers do not support automatic LAN discovery. On the host machine itself, Desktop serves locally at `http://127.0.0.1:18874` (headless node at `http://127.0.0.1:18876`; for a remote server without a public route yet, forward locally with `ssh -L 18876:127.0.0.1:18876 <server>`).
 
 ### 3.5 Android: Adding Computers via Account
 After signing in to your CCRemote account on Android, you can request access to computers under the same account. Requests must be approved on that computer after verifying a 6-digit code, or approved from another already-authorized phone. **Signing in to an account alone never grants control of any computer.** Manage pending requests under **"Settings → Devices and connections → New devices awaiting confirmation"**.
@@ -605,13 +610,32 @@ You can also email **support@ccremote.cc** (preferred for security vulnerability
 
 Runs as an always-on system service (`systemd` / `launchd`) on Linux or macOS servers without a GUI, acting as a standalone host or remote execution target. Serves the same web interface as desktop on default port `18876`.
 
-**Installation**
+**5-Step First-Time Setup**
+Supports Linux `x64` (default service user `ccremote`) and macOS Apple Silicon (hidden service user `_ccremote`). Request an offline archive via [GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose), then run (on macOS replace `ccremote` with `_ccremote` and use `shasum -a 256 -c`):
 ```bash
+# 1. Verify and install the system service
 sha256sum -c ccremote-node-<version>.tar.gz.sha256
 tar -xzf ccremote-node-<version>.tar.gz
 sudo ./install.sh
+
+# 2. Check service status and environment
+sudo -u ccremote ccremote-node status
+sudo -u ccremote ccremote-node doctor
+
+# 3. Configure connectivity: managed remote/multi-machine or Tailscale / custom HTTPS
+sudo -u ccremote ccremote-node account login
+# (For Tailscale direct: tailscale serve --bg http://127.0.0.1:18876)
+
+# 4. Install & sign in to AI CLIs
+sudo -u ccremote ccremote-node claude install
+# Linux Claude login: sudo -iu ccremote "<claude-path>" auth login
+# Codex & Antigravity can also be installed and signed in from the node's web UI after pairing
+
+# 5. Pair a client or enable cross-machine remote execution
+sudo -u ccremote ccremote-node pair
+sudo -u ccremote ccremote-node peer-agent on
 ```
-Request offline packages via [GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose). Run management commands as the service user (e.g., `sudo -u <service-user> ccremote-node status`); pass `--help` for full usage.
+Run management commands as the service user; pass `--help` for full usage. Before setting up a remote route, you can access the node's web UI locally via `ssh -L 18876:127.0.0.1:18876 <server>`.
 
 **Common Commands**
 

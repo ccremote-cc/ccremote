@@ -66,6 +66,10 @@
 
 各端界面基本一致；本文中"仅电脑版"等字样表示只有特定端才有的功能。
 
+**架构与前置 AI 工具边界**：
+- 电脑版目前仅提供 Windows `x64`、macOS Apple Silicon（M1 及以上，不含 Intel Mac）与 Linux `x64` 安装包。
+- 装好电脑版后无需手工折腾环境即可在「新建对话」卡片一键安装官方 CLI（见[第 14.3 节](#143-ai-工具安装与更新)）：Claude Code 与 Codex 支持国内（npmmirror）/ 海外双通道竞速与 WSL；**Antigravity (`agy`) 仅走 Google 官方源（无国内镜像）且不支持 WSL**。装完后需在「设置 → AI 凭据与用量 → AI 账号」或在终端登录你自己的官方账号。
+
 ---
 
 ## 3. 连接手机与浏览器
@@ -82,18 +86,19 @@
 1. 电脑与手机登录同一个 Tailscale 账号。
 2. 在电脑上执行 `tailscale serve --bg http://127.0.0.1:18874`（无界面节点为 `18876`）。「设置 → 设备与连接 → 免费直连（推荐）：局域网 / Tailscale」卡片会检测 Tailscale 并提供可复制的命令。
 3. 把 `https://<机器名>.<tailnet>.ts.net` 地址填进同一卡片，点「保存地址并生成二维码」，手机扫码。
-- 同一栏也可以填你自建的 HTTPS 反向代理地址。
+- 同一栏也可以填你自建的 HTTPS 反代地址（Caddy 与 Nginx 最小可用配置片段见官网 [自建与直连指南](https://ccremote.cc/self-host/#reverse-proxy)）。
 
 ### 3.3 官方远程连接（免配网络）
 手机和电脑不在同一局域网时，也能连接你自己的电脑，无需公网 IP 或端口转发：
-1. 电脑版打开「设置 → CCRemote 账号」，选「注册新账号」或「登录已有账号」。登录会把这台电脑归属到账号，并自动开通远程地址。注册只能在电脑版或无界面节点上进行。
+1. 打开「设置 → CCRemote 账号」选「注册新账号」或「登录已有账号」（电脑版、Android App 账号页，以及本机主人通过浏览器或 iOS 访问已运行主机时均可直接注册；电脑端或主机登录后会自动把这台电脑归属到账号并开通远程地址）。
 2. 之后扫码得到的连接在局域网内走直连，离开局域网自动走官方远程连接。
 - 状态见「设置 → 设备与连接」中的「托管中继（免配网络）」卡片。
 - 局域网与 Tailscale 直连全程端到端加密；官方中继免费体验采用“浏览器/手机到网关 HTTPS + 网关到电脑加密隧道”转发（非端到端加密），中继不保存对话内容。对高敏感项目建议优先使用直连。
 - 扫一次码同时获得局域网与远程两条路线，两条路线自动切换；撤销设备时两条路线同时失效。
 
 ### 3.4 浏览器
-在浏览器打开二维码中的远程入口，或粘贴二维码里的连接内容完成授权。浏览器不支持局域网自动发现。
+- 通过 Tailscale、自有 HTTPS 反代或官方远程连接访问时，在浏览器直接打开二维码中的 `https://...` 入口（或粘贴二维码里的连接内容）完成一次授权即可；支持添加到主屏幕作为 PWA。
+- 浏览器不支持局域网自动发现；若在主机本机打开网页，可访问桌面端默认本机端口 `http://127.0.0.1:18874`（无界面节点为 `http://127.0.0.1:18876`，远端服务器首次也可先 `ssh -L 18876:127.0.0.1:18876 <服务器>` 转发到本机浏览器）。
 
 ### 3.5 Android：用账号添加电脑
 手机登录 CCRemote 账号后，可以请求连接同账号下的电脑。请求需要在那台电脑上核对 6 位校验码后允许，或由另一台已授权的手机批准。**仅登录账号不会获得任何电脑的控制权**；「设置 → 设备与连接 → 等待确认的新设备」处理这类请求。
@@ -608,13 +613,32 @@ Agent 因用量上限中断时，在额度恢复后约 1 分钟自动在原对�
 
 在没有桌面的 Linux / macOS 服务器上以系统服务（`systemd` / `launchd`）常驻运行，作为主机或远程执行的执行电脑。它提供与电脑版相同的网页界面，默认端口 `18876`。
 
-**安装**
+**从零安装到跑通（5 步）**
+支持 Linux `x64`（默认服务用户 `ccremote`）与 macOS Apple Silicon（默认隐藏服务用户 `_ccremote`）。通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 申请对应平台离线安装包后按以下顺序执行（macOS 把下面 `ccremote` 替换为 `_ccremote`，校验命令改为 `shasum -a 256 -c`）：
 ```bash
+# 1. 校验并安装系统服务
 sha256sum -c ccremote-node-<版本>.tar.gz.sha256
 tar -xzf ccremote-node-<版本>.tar.gz
 sudo ./install.sh
+
+# 2. 检查服务状态与环境
+sudo -u ccremote ccremote-node status
+sudo -u ccremote ccremote-node doctor
+
+# 3. 接入网络：登录官方账号开通远程（或多机协同），或开启 Tailscale / 自有 HTTPS 反代
+sudo -u ccremote ccremote-node account login
+# 若走 Tailscale 直连：tailscale serve --bg http://127.0.0.1:18876
+
+# 4. 安装并登录 AI 工具
+sudo -u ccremote ccremote-node claude install
+# Linux 登录 Claude Code：sudo -iu ccremote "<claude路径>" auth login
+# Codex / Antigravity 也可在配对后打开节点网页界面一键安装并添加账号
+
+# 5. 配对客户端，或开启跨机远程调用 / 多机工作区
+sudo -u ccremote ccremote-node pair
+sudo -u ccremote ccremote-node peer-agent on
 ```
-离线安装包可通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 申请。管理命令需以服务用户执行（如 `sudo -u <服务用户> ccremote-node status`），`--help` 查看完整用法。
+管理命令需以服务用户执行，`--help` 查看完整用法。首次若尚未开通远程入口，也可先在管理机执行 `ssh -L 18876:127.0.0.1:18876 <服务器>` 后用本机浏览器打开节点控制台。
 
 **常用命令**
 
