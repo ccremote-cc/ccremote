@@ -1,6 +1,6 @@
 # CCRemote Feature Manual
 
-**English** | [简体中文](./MANUAL.zh-CN.md) · [Back to Overview](./README.md) · [Official Website](https://ccremote.cc) · [Releases](https://github.com/ccremote-cc/ccremote/releases) · [Report an Issue](https://github.com/ccremote-cc/ccremote/issues/new/choose)
+**English** | [简体中文](./MANUAL.zh-CN.md) · [Back to Overview](./README.en.md) · [Official Website](https://ccremote.cc) · [Releases](https://github.com/ccremote-cc/ccremote/releases) · [Report an Issue](https://github.com/ccremote-cc/ccremote/issues/new/choose)
 
 Applies to: Stable releases from 2026-12 onward (with default settings across platforms).
 
@@ -597,7 +597,7 @@ Click the gear icon at the top of the sidebar. Mobile displays a section list fi
 2. Click **"Copy feedback and diagnostics"**. Diagnostic bundles include only status, versions, local addresses, and error text—**never** account names, pairing codes, credentials, public remote URLs, or conversation content.
 3. Click **"Submit feedback on GitHub"** and paste into an [Issue](https://github.com/ccremote-cc/ccremote/issues/new/choose).
 
-You can also email **support@ccremote.cc** (preferred for security vulnerability reports and enterprise self-hosting inquiries) or join the WeChat community group (QR code in [README](./README.md#feedback--inquiries)). Never post passwords, tokens, or pairing QR codes in Issues or group chats.
+You can also email **support@ccremote.cc** (preferred for security vulnerability reports and enterprise self-hosting inquiries) or join the WeChat community group (QR code in [README](./README.en.md#feedback--inquiries)). Never post passwords, tokens, or pairing QR codes in Issues or group chats.
 
 ---
 

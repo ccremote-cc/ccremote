@@ -1,6 +1,6 @@
 # CCRemote 功能手册
 
-[English](./MANUAL.md) | **简体中文** · [返回介绍](./README.zh-CN.md) · [官方网站](https://ccremote.cc) · [版本发布](https://github.com/ccremote-cc/ccremote/releases) · [问题反馈](https://github.com/ccremote-cc/ccremote/issues/new/choose)
+[English](./MANUAL.md) | **简体中文** · [返回介绍](./README.md) · [官方网站](https://ccremote.cc) · [版本发布](https://github.com/ccremote-cc/ccremote/releases) · [问题反馈](https://github.com/ccremote-cc/ccremote/issues/new/choose)
 
 适用版本：2026-12 起的正式版（各端默认设置）。
 
@@ -600,7 +600,7 @@ Agent 因用量上限中断时，在额度恢复后约 1 分钟自动在原对�
 2. 点「复制反馈与诊断信息」。诊断信息只包含状态、版本、本机地址和错误文字，**不包含**账号名、配对码、凭据、公网远程地址和任何对话内容。
 3. 点「前往 GitHub 提交反馈」，粘贴到 [Issue](https://github.com/ccremote-cc/ccremote/issues/new/choose)。
 
-也可以加入**微信交流群**提问、交流使用经验（二维码见 [README 的「问题反馈与交流」](./README.zh-CN.md#问题反馈与交流)），或发送邮件至 **support@ccremote.cc**（安全漏洞报告与企业私有化咨询优先发邮件）。请勿在群里或 Issue 中发送密码、令牌、配对二维码等敏感信息。
+也可以加入**微信交流群**提问、交流使用经验（二维码见 [README 的「问题反馈与交流」](./README.md#问题反馈与交流)），或发送邮件至 **support@ccremote.cc**（安全漏洞报告与企业私有化咨询优先发邮件）。请勿在群里或 Issue 中发送密码、令牌、配对二维码等敏感信息。
 
 ---
 
