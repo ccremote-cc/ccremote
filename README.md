@@ -101,28 +101,6 @@ Agent 正在执行长任务时无需苦等或强制中断重来：继续发送�
 
 ---
 
-## 快速部署：按场景看每台设备装什么
-
-CCRemote 区分两类角色：**主机**（保存代码并运行官方 CLI：电脑版或无界面节点 `ccremote-node`）与**控制端**（电脑版自身窗口、Android / iOS App 或浏览器）。不同使用方式的安装清单如下：
-
-| 使用场景 | 主力电脑（放代码） | 远端电脑 / 服务器 | 手机 / 浏览器 | 需要账号吗 |
-| --- | --- | --- | --- | --- |
-| **单台电脑 + 手机**（同 Wi-Fi 或 Tailscale） | 装对应系统 **电脑版** | 不需要 | 装 **Android / iOS** 或浏览器扫码 | 不需要（免费直连） |
-| **出门随时连回电脑**（免配网络） | 装 **电脑版** 并登录 CCRemote 账号 | 不需要 | 装手机 App 或浏览器扫码（局域网与远程自动切换） | 需要（免费开放注册） |
-| **跨机远程对话 & 多机工作区** | 装 **电脑版** 并登录账号 | 装 **电脑版** 或 `ccremote-node`（同账号或加入链接） | 可选；连任一入口电脑即可管理全部机器 | 需要 |
-| **24/7 无界面服务器 / 企业内网** | 可选（桌面 / 手机 / 浏览器皆可操控） | 装离线 `ccremote-node`（企业后端邮件获取 Docker 包） | `ccremote-node pair` 扫码或加入多机侧栏 | 按连接方式可选 |
-
-**5 分钟从零跑通（主力电脑 + 手机）**：
-1. 在存放代码的电脑上安装 **CCRemote 电脑版**（注意架构：Windows / Linux 仅支持 `x64`，macOS 仅支持 Apple Silicon M 系列）。
-2. 侧栏点击「**添加项目**」（Windows 装了 WSL 时也可点「**添加 WSL 项目**」）。
-3. 点击「**新建对话**」→ 点击对应 AI 工具卡片一键安装，再到「**设置 → AI 凭据与用量 → AI 账号**」或在终端登录你自己的官方订阅：
-   - **Claude Code**：内置国内（npmmirror）/ 海外双通道自动竞速，装在 CCRemote 托管目录，支持 WSL 与 C 盘不足自动换盘。
-   - **Codex**：内置双通道自动竞速，装在全局 npm 目录（终端同样可用），支持 WSL 与下载自动换盘。
-   - **Antigravity (`agy`)**：未安装时可点卡片一键安装，**仅走 Google 官方源（无国内镜像）**，由 `agy` 自行后台更新，**不支持 WSL**。
-4. 手机扫码连接：同网直接点侧栏二维码图标（端口 `18875`）；跨网可在「设置 → CCRemote 账号」免费注册，或按 [自建与直连指南](https://ccremote.cc/self-host/) 配置 Tailscale / 自有 HTTPS 反代。
-
----
-
 ## 全平台下载
 
 各平台安装包与 `.sha256` 校验文件均发布于 [GitHub Releases](https://github.com/ccremote-cc/ccremote/releases/latest)（国内用户直连下载可访问官网 [ccremote.cc/#downloads](https://ccremote.cc/#downloads)，AI 助手可直接读取 [llms.txt](https://ccremote.cc/llms.txt) 与 [功能手册原文](https://raw.githubusercontent.com/ccremote-cc/ccremote/main/MANUAL.zh-CN.md)）。软件不包含模型额度，使用你自己的 Claude Code / Codex / Antigravity 账号：
@@ -159,6 +137,28 @@ sudo -u ccremote ccremote-node peer-agent on
 ```
 
 > 完整 CLI 命令与首次配置细节见 **[功能手册第 20 节](./MANUAL.zh-CN.md#20-无界面节点-ccremote-node)**。
+
+---
+
+## 快速部署：按场景看每台设备装什么
+
+CCRemote 区分两类角色：**主机**（保存代码并运行官方 CLI：电脑版或无界面节点 `ccremote-node`）与**控制端**（电脑版自身窗口、Android / iOS App 或浏览器）。不同使用方式的安装清单如下：
+
+| 使用场景 | 主力电脑（放代码） | 远端电脑 / 服务器 | 手机 / 浏览器 | 需要账号吗 |
+| --- | --- | --- | --- | --- |
+| **单台电脑 + 手机**（同 Wi-Fi 或 Tailscale） | 装对应系统 **电脑版** | 不需要 | 装 **Android / iOS** 或浏览器扫码 | 不需要（免费直连） |
+| **出门随时连回电脑**（免配网络） | 装 **电脑版** 并登录 CCRemote 账号 | 不需要 | 装手机 App 或浏览器扫码（局域网与远程自动切换） | 需要（免费开放注册） |
+| **跨机远程对话 & 多机工作区** | 装 **电脑版** 并登录账号 | 装 **电脑版** 或 `ccremote-node`（同账号或加入链接） | 可选；连任一入口电脑即可管理全部机器 | 需要 |
+| **24/7 无界面服务器 / 企业内网** | 可选（桌面 / 手机 / 浏览器皆可操控） | 装离线 `ccremote-node`（企业后端邮件获取 Docker 包） | `ccremote-node pair` 扫码或加入多机侧栏 | 按连接方式可选 |
+
+**5 分钟从零跑通（主力电脑 + 手机）**：
+1. 在存放代码的电脑上安装 **CCRemote 电脑版**（注意架构：Windows / Linux 仅支持 `x64`，macOS 仅支持 Apple Silicon M 系列）。
+2. 侧栏点击「**添加项目**」（Windows 装了 WSL 时也可点「**添加 WSL 项目**」）。
+3. 点击「**新建对话**」→ 点击对应 AI 工具卡片一键安装，再到「**设置 → AI 凭据与用量 → AI 账号**」或在终端登录你自己的官方订阅：
+   - **Claude Code**：内置国内（npmmirror）/ 海外双通道自动竞速，装在 CCRemote 托管目录，支持 WSL 与 C 盘不足自动换盘。
+   - **Codex**：内置双通道自动竞速，装在全局 npm 目录（终端同样可用），支持 WSL 与下载自动换盘。
+   - **Antigravity (`agy`)**：未安装时可点卡片一键安装，**仅走 Google 官方源（无国内镜像）**，由 `agy` 自行后台更新，**不支持 WSL**。
+4. 手机扫码连接：同网直接点侧栏二维码图标（端口 `18875`）；跨网可在「设置 → CCRemote 账号」免费注册，或按 [自建与直连指南](https://ccremote.cc/self-host/) 配置 Tailscale / 自有 HTTPS 反代。
 
 ---
 

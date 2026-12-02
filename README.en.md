@@ -101,28 +101,6 @@ Go far beyond a cramped mobile SSH terminal: inspect **Git Graph** commit histor
 
 ---
 
-## Quick Deployment Matrix: What to Install on Each Device
-
-CCRemote separates **Hosts** (hold your code and run official CLIs: Desktop app or headless `ccremote-node`) from **Control clients** (Desktop window, Android/iOS app, or Browser/PWA):
-
-| Scenario | Primary Computer (Code) | Remote / Always-On Machine | Phone / Browser | Account Needed? |
-| --- | --- | --- | --- | --- |
-| **1 computer + phone** (LAN or Tailscale) | Install **Desktop** | Not needed | Install **Android / iOS** or Browser & scan QR | No (free direct connect) |
-| **Remote from anywhere** (zero config) | Install **Desktop** & sign in | Not needed | App or Browser scan QR (auto LAN/remote switch) | Yes (free open signup) |
-| **Cross-machine agents & Multi-Machine Workspace** | Install **Desktop** & sign in | Install **Desktop** or `ccremote-node` (same account or join link) | Optional; connects to all machines via any entry host | Yes |
-| **24/7 headless server / Enterprise intranet** | Optional (any Desktop / Mobile / Web) | Offline `ccremote-node` (Enterprise Docker delivered by email) | `ccremote-node pair` QR or add to workspace | Optional by mode |
-
-**5-Minute First-Time Setup (Desktop + Phone)**:
-1. Install **CCRemote Desktop** on the computer holding your repos (architecture bounds: Windows / Linux `x64` only; macOS Apple Silicon M1+ only).
-2. Click **Add Project** in the sidebar (or **Add WSL Project** on Windows with WSL).
-3. Click **New Conversation** → click an AI tool card to install, then sign in with your own subscription under **Settings → AI Credentials & Usage → AI Accounts** (or in terminal):
-   - **Claude Code**: One-click install into a CCRemote-managed folder (races npmmirror & npm registries; supports WSL and low-disk auto drive fallback).
-   - **Codex**: One-click install/update in global npm directory (usable in terminal too; supports dual-registry racing, WSL, and download drive fallback).
-   - **Antigravity (`agy`)**: One-click install from **Google's official source only** (no domestic mirror); updates itself in background; **not supported in WSL**.
-4. Connect your phone: scan the sidebar QR code on LAN (port `18875`), register free under **Settings → CCRemote account** for zero-config remote, or follow the [Self-Hosting & Direct Guide](https://ccremote.cc/en/self-host/) for Tailscale / custom HTTPS.
-
----
-
 ## All-Platform Downloads
 
 All official client packages and `.sha256` checksums are published on [GitHub Releases](https://github.com/ccremote-cc/ccremote/releases/latest) (direct downloads are also hosted on [ccremote.cc/en/#downloads](https://ccremote.cc/en/#downloads); AI assistants can fetch [llms.txt](https://ccremote.cc/llms.txt) and the [raw English Feature Manual](https://raw.githubusercontent.com/ccremote-cc/ccremote/main/MANUAL.md)). CCRemote does not provide model credits — bring your own Claude Code, Codex, or Antigravity account:
@@ -159,6 +137,28 @@ sudo -u ccremote ccremote-node peer-agent on
 ```
 
 > Full CLI reference and first-time setup notes are in **[Feature Manual Section 20](./MANUAL.md#20-headless-node-ccremote-node)**.
+
+---
+
+## Quick Deployment Matrix: What to Install on Each Device
+
+CCRemote separates **Hosts** (hold your code and run official CLIs: Desktop app or headless `ccremote-node`) from **Control clients** (Desktop window, Android/iOS app, or Browser/PWA):
+
+| Scenario | Primary Computer (Code) | Remote / Always-On Machine | Phone / Browser | Account Needed? |
+| --- | --- | --- | --- | --- |
+| **1 computer + phone** (LAN or Tailscale) | Install **Desktop** | Not needed | Install **Android / iOS** or Browser & scan QR | No (free direct connect) |
+| **Remote from anywhere** (zero config) | Install **Desktop** & sign in | Not needed | App or Browser scan QR (auto LAN/remote switch) | Yes (free open signup) |
+| **Cross-machine agents & Multi-Machine Workspace** | Install **Desktop** & sign in | Install **Desktop** or `ccremote-node` (same account or join link) | Optional; connects to all machines via any entry host | Yes |
+| **24/7 headless server / Enterprise intranet** | Optional (any Desktop / Mobile / Web) | Offline `ccremote-node` (Enterprise Docker delivered by email) | `ccremote-node pair` QR or add to workspace | Optional by mode |
+
+**5-Minute First-Time Setup (Desktop + Phone)**:
+1. Install **CCRemote Desktop** on the computer holding your repos (architecture bounds: Windows / Linux `x64` only; macOS Apple Silicon M1+ only).
+2. Click **Add Project** in the sidebar (or **Add WSL Project** on Windows with WSL).
+3. Click **New Conversation** → click an AI tool card to install, then sign in with your own subscription under **Settings → AI Credentials & Usage → AI Accounts** (or in terminal):
+   - **Claude Code**: One-click install into a CCRemote-managed folder (races npmmirror & npm registries; supports WSL and low-disk auto drive fallback).
+   - **Codex**: One-click install/update in global npm directory (usable in terminal too; supports dual-registry racing, WSL, and download drive fallback).
+   - **Antigravity (`agy`)**: One-click install from **Google's official source only** (no domestic mirror); updates itself in background; **not supported in WSL**.
+4. Connect your phone: scan the sidebar QR code on LAN (port `18875`), register free under **Settings → CCRemote account** for zero-config remote, or follow the [Self-Hosting & Direct Guide](https://ccremote.cc/en/self-host/) for Tailscale / custom HTTPS.
 
 ---
 
