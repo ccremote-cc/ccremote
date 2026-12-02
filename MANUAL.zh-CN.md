@@ -1,6 +1,6 @@
 # CCRemote 功能手册
 
-[返回介绍](./README.zh-CN.md) · [官方网站](https://ccremote.cc) · [版本发布](https://github.com/ccremote-cc/ccremote/releases) · [问题反馈](https://github.com/ccremote-cc/ccremote/issues/new/choose)
+[English](./MANUAL.md) | **简体中文** · [返回介绍](./README.zh-CN.md) · [官方网站](https://ccremote.cc) · [版本发布](https://github.com/ccremote-cc/ccremote/releases) · [问题反馈](https://github.com/ccremote-cc/ccremote/issues/new/choose)
 
 适用版本：2026-12 起的正式版（各端默认设置）。
 
@@ -430,7 +430,7 @@ Agent 可以列出、查看状态并分页读取**同一文件夹**中的对话�
 
 ## 13. 多台电脑协同
 
-> **前提**：本节功能需要相关电脑登录 **CCRemote 账号**（见 3.3）。一个账号最多可归属 **3 台电脑**（例如家里、公司各一台，再加一台常驻服务器），已归属数量显示在「设置 → CCRemote 账号」；不再使用的电脑可以在那里「从账号解绑」以释放名额。
+> **前提**：本节功能需要相关电脑登录 **CCRemote 账号**（见 3.3）。已归属的电脑显示在「设置 → CCRemote 账号」；不再使用的电脑可以在那里「从账号解绑」。
 
 ### 13.1 远程执行：用另一台电脑的 Agent 操作这台电脑的文件夹
 代码留在文件夹所在的电脑上，Agent 运行在另一台电脑或服务器上，例如在笔记本的项目上使用常驻服务器上的 Claude Code。两台电脑需登录同一账号。
@@ -674,7 +674,7 @@ sudo ./install.sh
 
 ## 23. 常见问题与限制
 
-- **代码和数据存在哪里？** 都在你自己的电脑上。CCRemote 不运行 AI、不转发 API，模型调用由官方 CLI 用你自己的账号完成；官方远程连接只转发加密流量。
+- **代码和数据存在哪里？** 都在你自己的电脑上。CCRemote 不运行 AI、不转发 API，模型调用由官方 CLI 用你自己的账号完成；局域网与 Tailscale 直连全程端到端加密，官方中继免费体验仅转发流量（非端到端加密）、不保存对话内容。
 - **不登录账号能用什么？** 本机全部功能（含 WSL、快捷指令、定时任务、委派），以及局域网和 Tailscale 直连。只有官方远程连接和第 13 节的多电脑功能需要账号。
 - **有团队使用需求？** 团队功能默认不对外开放，请通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 选「节点申请与私有化咨询」，或在微信交流群联系开发者。
 - **忘记了 CCRemote 账号密码？** 账号不登记邮箱或手机号，无法自助找回，见第 18 节末尾。

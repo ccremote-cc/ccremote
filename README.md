@@ -1,6 +1,6 @@
 # <img src="./assets/ccremote-icon.png" alt="CCRemote" width="36" align="absmiddle" /> CCRemote
 
-**English** | [简体中文](./README.zh-CN.md) · [Official Website](https://ccremote.cc) · [Feature Manual (Chinese)](./MANUAL.zh-CN.md) · [Releases](https://github.com/ccremote-cc/ccremote/releases) · [Report an Issue](https://github.com/ccremote-cc/ccremote/issues/new/choose)
+**English** | [简体中文](./README.zh-CN.md) · [Official Website](https://ccremote.cc) · [Feature Manual](./MANUAL.md) · [Releases](https://github.com/ccremote-cc/ccremote/releases) · [Report an Issue](https://github.com/ccremote-cc/ccremote/issues/new/choose)
 
 ### **Configure Once on Your Machine. Run Remote Agents & Orchestrate Multi-Machine Workflows.**
 
@@ -14,6 +14,8 @@
 </p>
 
 > **7-Act Walkthrough Above (click the `.mp4` link above for full 1080p female voiceover, ambient tech BGM & subtitles)**: ① **CCRemote · Cross-Device Agent Workbench** (configure your environment once and use it instantly on every computer and phone — 1 host lights up Desktop, Laptop & Mobile, pushing seamlessly into the workbench) → ② **Simply pick your configured remote agent** in *New Conversation*, type your prompt, and send → ③ Your prompt routes automatically to the remote agent, **reading local files via built-in MCP and returning a clear answer** → ④ Invoke **parallel remote child agents (`Antigravity · Hydrogen` on Linux Server)** to execute subtasks concurrently → ⑤ **Once both finish sequentially, the parent automatically wakes up** and schedules Round 2 (`Codex`) hands-free → ⑥ Step away from your desk and **keep chatting directly in the mobile app** — every step, right in your pocket.
+
+> 📖 Full entry points, workflows, and limits are in the **[Feature Manual](./MANUAL.md)** ([简体中文](./MANUAL.zh-CN.md)); you can also paste the manual link into any AI assistant and ask "How do I … in CCRemote?".
 
 ---
 
