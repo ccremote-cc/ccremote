@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 官方网站与全平台下载 / Official Website & Downloads
+    url: https://ccremote.cc
+    about: 访问 ccremote.cc 查看免费直连指引与全平台高速下载直链
+  - name: 版本发布说明 / Official Releases
+    url: https://github.com/ccremote-cc/ccremote/releases
+    about: 查看各端历史版本发布记录与更新说明

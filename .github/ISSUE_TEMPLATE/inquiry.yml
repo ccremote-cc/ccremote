@@ -1,0 +1,24 @@
+name: 节点申请与私有化咨询 / Headless Node & Self-Hosting Inquiry
+description: 申请无界面开发机离线安装包或咨询企业内网私有化部署 / Request headless node packages or inquire about enterprise self-hosting
+title: "[Inquiry]: "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 咨询类型 / Inquiry Type
+      options:
+        - 获取 Linux / macOS 无界面开发机离线安装包 (Headless Node Package)
+        - 企业内网 Docker 私有化部署咨询 (Enterprise Self-Hosting)
+        - 团队功能咨询 (Team Features)
+        - 其他咨询 / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 需求说明 / Details
+      description: 请简述你的运行系统平台（如 Ubuntu 24.04 x64 / macOS arm64）或部署场景需求（请勿在公开 Issue 中留下敏感凭据）。
+    validations:
+      required: true

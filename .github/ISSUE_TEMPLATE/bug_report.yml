@@ -1,0 +1,44 @@
+name: Bug 反馈 / Bug Report
+description: 提交使用中遇到的问题（可附带客户端「设置 → 诊断与反馈」复制出的诊断信息） / Report a problem in CCRemote
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！建议在客户端打开 **设置 → 诊断与反馈（Settings → Diagnostics & Feedback）**，点击 **复制反馈与诊断信息** 后粘贴到下方（该信息已自动脱敏，不含账号名、配对码、凭据与对话内容）。
+        **切勿在公开 Issue 中粘贴任何 API Key、Token、密码或一次性配对码。**
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 客户端平台 / Platform
+      options:
+        - Windows 电脑版
+        - macOS 电脑版 (Apple Silicon)
+        - Linux 电脑版 (.deb / AppImage)
+        - Android 手机端
+        - iOS 手机端
+        - Linux / macOS 无界面开发机 (Headless Node)
+        - 浏览器端 (Web)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤 / What happened?
+      description: 请简述发生了什么、预期行为是什么，以及大约在什么操作后出现。
+      placeholder: |
+        例如：手机局域网扫码后一直显示“正在连接”，重启客户端后复现…
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 诊断信息 / Diagnostics Report（可选）
+      description: 直接粘贴客户端「设置 → 诊断与反馈 → 复制反馈与诊断信息」复制出的纯文本。
+      render: text
+    validations:
+      required: false

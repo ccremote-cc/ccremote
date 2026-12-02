@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="ARCHITECTURE · 一处配置，处处可用（代码、环境与凭据 100% 留在你自己的设备上）">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10120f"/>
+      <stop offset="100%" stop-color="#121711"/>
+    </linearGradient>
+    <radialGradient id="rightGlow" cx="76%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#add18b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#add18b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .font-ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    @keyframes streamForward {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .flow-green { stroke-dasharray: 6 6; animation: streamForward 1.2s linear infinite; }
+    .flow-copper { stroke-dasharray: 6 6; animation: streamForward 1.5s linear infinite; }
+    .flow-blue { stroke-dasharray: 5 5; animation: streamForward 1.8s linear infinite; }
+    .pulse { animation: pulseGlow 1.8s ease-in-out infinite; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="960" height="460" rx="14" fill="url(#archBg)"/>
+  <rect width="960" height="460" rx="14" fill="url(#rightGlow)"/>
+  <rect x="0.5" y="0.5" width="959" height="459" rx="13.5" fill="none" stroke="#2a2e27"/>
+
+  <!-- Top Eyebrow -->
+  <circle cx="32" cy="29" r="4" fill="#add18b" class="pulse"/>
+  <text x="44" y="33" class="font-mono" font-size="11" font-weight="700" fill="#efb38f">ARCHITECTURE · 一处配置，处处可用（代码、环境与凭据 100% 留在你自己的设备上）</text>
+
+  <!-- ================= LEFT COLUMN: CLIENTS ================= -->
+  <rect x="24" y="52" width="234" height="384" rx="11" fill="#151813" stroke="#2e342b"/>
+  <text x="40" y="78" class="font-ui" font-size="12.5" font-weight="700" fill="#e9e8e1">处处可用 · 任意控制端</text>
+  <text x="40" y="96" class="font-ui" font-size="10" fill="#959b8d">轻量授权视图 · 不存项目代码与 API 密钥</text>
+
+  <!-- Client 1 -->
+  <rect x="38" y="114" width="206" height="82" rx="8" fill="#1b1f18" stroke="#384135"/>
+  <text x="52" y="144" class="font-ui" font-size="12.5" font-weight="700" fill="#e9e8e1">主力电脑桌面窗口</text>
+  <text x="52" y="168" class="font-mono" font-size="10.5" fill="#add18b">Windows · macOS · Linux</text>
+
+  <!-- Client 2 -->
+  <rect x="38" y="212" width="206" height="82" rx="8" fill="#1b1f18" stroke="#384135"/>
+  <text x="52" y="242" class="font-ui" font-size="12.5" font-weight="700" fill="#e9e8e1">浏览器 / PWA 远程控制台</text>
+  <text x="52" y="266" class="font-ui" font-size="10.5" fill="#efb38f">免装环境直连同一套实时工作区</text>
+
+  <!-- Client 3 -->
+  <rect x="38" y="310" width="206" height="86" rx="8" fill="#1e1b17" stroke="#6c4d3a"/>
+  <text x="52" y="340" class="font-ui" font-size="12.5" font-weight="700" fill="#e9e8e1">iPhone / Android 手机端</text>
+  <text x="52" y="364" class="font-ui" font-size="10.5" fill="#efb38f">扫码配对 · 实时语音 · Git Diff</text>
+
+  <!-- ================= CENTER COLUMN: TRANSPORT ROUTES ================= -->
+  <line x1="258" y1="155" x2="294" y2="155" stroke="#add18b" stroke-width="2" class="flow-green"/>
+  <line x1="258" y1="253" x2="294" y2="253" stroke="#d7855f" stroke-width="2" class="flow-copper"/>
+  <line x1="258" y1="351" x2="294" y2="351" stroke="#8ebecc" stroke-width="2" class="flow-blue"/>
+
+  <line x1="508" y1="155" x2="544" y2="155" stroke="#add18b" stroke-width="2" class="flow-green"/>
+  <line x1="508" y1="253" x2="544" y2="253" stroke="#d7855f" stroke-width="2" class="flow-copper"/>
+  <line x1="508" y1="351" x2="544" y2="351" stroke="#8ebecc" stroke-width="2" class="flow-blue"/>
+
+  <rect x="294" y="52" width="214" height="384" rx="11" fill="#131612" stroke="#2c3129"/>
+  <text x="310" y="78" class="font-ui" font-size="12.5" font-weight="700" fill="#e9e8e1">加密连接路线</text>
+  <text x="310" y="96" class="font-ui" font-size="10" fill="#959b8d">三种路线按场景无缝切换</text>
+
+  <!-- Route 1 -->
+  <rect x="308" y="118" width="186" height="74" rx="8" fill="#162016" stroke="#3c573b"/>
+  <text x="320" y="145" class="font-ui" font-size="11.5" font-weight="700" fill="#add18b">① 局域网直连 (:18875)</text>
+  <text x="320" y="168" class="font-ui" font-size="10" fill="#c7cbc0">同 Wi-Fi 端到端直连 · 零费用</text>
+
+  <!-- Route 2 -->
+  <rect x="308" y="216" width="186" height="74" rx="8" fill="#211a15" stroke="#694a37"/>
+  <text x="320" y="243" class="font-ui" font-size="11.5" font-weight="700" fill="#efb38f">② Tailscale 免费直连</text>
+  <text x="320" y="266" class="font-ui" font-size="10" fill="#c7cbc0">跨网端到端直连 · 零服务器费用</text>
+
+  <!-- Route 3 -->
+  <rect x="308" y="314" width="186" height="78" rx="8" fill="#151d20" stroke="#39525b"/>
+  <text x="320" y="341" class="font-ui" font-size="11.5" font-weight="700" fill="#8ebecc">③ 官方免配置远程 / 内网自建</text>
+  <text x="320" y="364" class="font-ui" font-size="10" fill="#c7cbc0">免公网 IP 出站转发 · HTTPS 隧道</text>
+
+  <!-- ================= RIGHT COLUMN: YOUR HARDWARE BOUNDARY ================= -->
+  <rect x="544" y="52" width="392" height="384" rx="12" fill="#141a13" stroke="#569f71" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="560" y="66" width="360" height="24" rx="5" fill="#1f2d1e"/>
+  <text x="572" y="82" class="font-mono" font-size="10.5" font-weight="700" fill="#add18b">一处配置 · 你的设备安全边界（100% 本地留存）</text>
+
+  <!-- Host 1: Primary Workstation -->
+  <rect x="560" y="102" width="360" height="148" rx="9" fill="#181e17" stroke="#3b4939"/>
+  <text x="574" y="126" class="font-ui" font-size="12" font-weight="700" fill="#e9e8e1">个人主力开发机（Windows + WSL / macOS / Linux）</text>
+  <text x="574" y="147" class="font-ui" font-size="10" fill="#959b8d">本地 Git 仓库 · 未提交分支 · 数据库 / Docker · CLAUDE.md · MCP 扩展</text>
+  <text x="574" y="172" class="font-ui" font-size="10" font-weight="600" fill="#efb38f">直接运行本机官方原生 CLI（自有订阅 · 纯 BYOS）：</text>
+
+  <!-- 3 Native CLI Pills -->
+  <rect x="574" y="184" width="104" height="28" rx="6" fill="#252019" stroke="#76503a"/>
+  <text x="590" y="202" class="font-mono" font-size="10.5" font-weight="700" fill="#efb38f">Claude Code</text>
+
+  <rect x="688" y="184" width="92" height="28" rx="6" fill="#1a261a" stroke="#456343"/>
+  <text x="714" y="202" class="font-mono" font-size="10.5" font-weight="700" fill="#add18b">Codex</text>
+
+  <rect x="790" y="184" width="116" height="28" rx="6" fill="#182226" stroke="#3f5e69"/>
+  <text x="805" y="202" class="font-mono" font-size="10.5" font-weight="700" fill="#8ebecc">Antigravity</text>
+
+  <text x="574" y="234" class="font-mono" font-size="9.5" fill="#add18b">~/.claude · ~/.codex · agy acp · Local File &amp; Git Authority</text>
+
+  <!-- Peer Delegation Animated Connector -->
+  <line x1="740" y1="250" x2="740" y2="282" stroke="#d7855f" stroke-width="2" class="flow-copper"/>
+  <rect x="606" y="256" width="268" height="20" rx="10" fill="#231c16" stroke="#694a37"/>
+  <text x="622" y="270" class="font-mono" font-size="9.5" font-weight="700" fill="#efb38f">↕ 跨机远程执行 &amp; 多机多 Agent 自动委派</text>
+
+  <!-- Host 2: Headless Dev Nodes -->
+  <rect x="560" y="284" width="360" height="96" rx="9" fill="#181e17" stroke="#3b4939"/>
+  <circle cx="576" cy="308" r="4" fill="#add18b" class="pulse"/>
+  <text x="588" y="312" class="font-ui" font-size="12" font-weight="700" fill="#e9e8e1">常驻无界面开发机（Mac mini launchd / Linux systemd）</text>
+  <text x="574" y="336" class="font-ui" font-size="10" fill="#959b8d">无人值守后台守护进程 · 多台开发机并行跑任务、自动向主对话汇报结果</text>
+  <text x="574" y="362" class="font-mono" font-size="10" fill="#8ebecc">ccremote-node · Claude Code / Codex / Antigravity</text>
+
+  <!-- Bottom Trust Line -->
+  <text x="562" y="414" class="font-ui" font-size="10.5" font-weight="700" fill="#add18b">✓ 零第三方 API 反代   ✓ 零共享号池   ✓ 断网重连不丢上下文</text>
+</svg>
