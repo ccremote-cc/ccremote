@@ -59,7 +59,7 @@ Applies to: Stable releases from 2026-12 onward (with default settings across pl
 | Windows 10 / 11 (x64) | Host + Client; supports WSL projects | [CCRemote-latest-x64.exe](https://dl.ccremote.cc/windows/CCRemote-latest-x64.exe) |
 | macOS 12+ (Apple Silicon) | Host + Client | [CCRemote-latest-macOS-arm64.dmg](https://dl.ccremote.cc/macos/CCRemote-latest-macOS-arm64.dmg). Currently unnotarized—if Gatekeeper blocks first launch, allow it in **System Settings → Privacy & Security** or run `xattr -cr /Applications/CCRemote.app` |
 | Linux (x64) | Host + Client | [.deb](https://dl.ccremote.cc/linux/CCRemote-latest-amd64.deb) (recommended: `sudo apt install ./CCRemote-latest-amd64.deb`) or [AppImage](https://dl.ccremote.cc/linux/CCRemote-latest-x86_64.AppImage) |
-| Linux / macOS Servers | Headless Host (`ccremote-node`, always-on system service) | Offline archive; see [Section 20](#20-headless-node-ccremote-node) |
+| Linux / macOS Servers | Headless Host (`ccremote-node`, always-on system service) | One-line install: `curl -fsSL https://dl.ccremote.cc/node/install.sh \| sudo sh`; see [Section 20](#20-headless-node-ccremote-node) |
 | Android 8.0+ | Client | [CCRemote-latest.apk](https://dl.ccremote.cc/android/CCRemote-latest.apk) |
 | iOS | Client | [Unsigned .ipa](https://dl.ccremote.cc/ios/CCRemote-latest-unsigned.ipa) (sideload via SideStore / AltStore / Sideloadly) |
 | Browser / PWA | Client | Open the connection URL provided by your host; see [Section 3](#3-connecting-phones--browsers) |
@@ -584,7 +584,7 @@ Click the gear icon at the top of the sidebar. Mobile displays a section list fi
 
 | Item | Note |
 | --- | --- |
-| **"Team management"** section | Team & shared multi-user features, not open by default; unenabled accounts see a "not supported" notice. Submit an inquiry via GitHub Issues ("Headless Node & Enterprise Inquiry") for team deployment. |
+| **"Team management"** section | Team & shared multi-user features, not open by default; unenabled accounts see a "not supported" notice. Submit an inquiry via GitHub Issues ("Deployment & Self-Hosting Inquiry") for team deployment. |
 | **"Experimental features"** section | Unfinished features under testing, disabled by default and subject to change. |
 | Invitation / redemption code on Account page | Optional during sign-up; used only for developer-issued special activations and not needed for everyday personal use. |
 
@@ -611,31 +611,29 @@ You can also email **support@ccremote.cc** (preferred for security vulnerability
 Runs as an always-on system service (`systemd` / `launchd`) on Linux or macOS servers without a GUI, acting as a standalone host or remote execution target. Serves the same web interface as desktop on default port `18876`.
 
 **5-Step First-Time Setup**
-Supports Linux `x64` (default service user `ccremote`) and macOS Apple Silicon (hidden service user `_ccremote`). Request an offline archive via [GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose), then run (on macOS replace `ccremote` with `_ccremote` and use `shasum -a 256 -c`):
+Supports Linux `x86_64` (default service user `ccremote`) and macOS Apple Silicon (hidden service user `_ccremote`). Install or upgrade in place with the public one-line script (auto-detects architecture, verifies `.sha256`, and auto-rolls back on failure; on macOS replace `ccremote` with `_ccremote`):
 ```bash
-# 1. Verify and install the system service
-sha256sum -c ccremote-node-<version>.tar.gz.sha256
-tar -xzf ccremote-node-<version>.tar.gz
-sudo ./install.sh
+# 1. Install or upgrade in place (options via -s --: --dry-run, --verify-only, --version <ver>, --archive <local.tar.gz>)
+curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
 # 2. Check service status and environment
-sudo -u ccremote ccremote-node status
-sudo -u ccremote ccremote-node doctor
+cd / && sudo -u ccremote ccremote-node status
+cd / && sudo -u ccremote ccremote-node doctor
 
 # 3. Configure connectivity: managed remote/multi-machine or Tailscale / custom HTTPS
-sudo -u ccremote ccremote-node account login
+cd / && sudo -u ccremote ccremote-node account login
 # (For Tailscale direct: tailscale serve --bg http://127.0.0.1:18876)
 
 # 4. Install & sign in to AI CLIs
-sudo -u ccremote ccremote-node claude install
+cd / && sudo -u ccremote ccremote-node claude install
 # Linux Claude login: sudo -iu ccremote "<claude-path>" auth login
 # Codex & Antigravity can also be installed and signed in from the node's web UI after pairing
 
 # 5. Pair a client or enable cross-machine remote execution
-sudo -u ccremote ccremote-node pair
-sudo -u ccremote ccremote-node peer-agent on
+cd / && sudo -u ccremote ccremote-node pair
+cd / && sudo -u ccremote ccremote-node peer-agent on
 ```
-Run management commands as the service user; pass `--help` for full usage. Before setting up a remote route, you can access the node's web UI locally via `ssh -L 18876:127.0.0.1:18876 <server>`.
+Run `cd /` first and execute management commands as the service user (avoids `getcwd` permission errors); pass `--help` for full usage. Before setting up a remote route, you can access the node's web UI locally via `ssh -L 18876:127.0.0.1:18876 <server>`.
 
 **Common Commands**
 
@@ -697,7 +695,7 @@ Run management commands as the service user; pass `--help` for full usage. Befor
 
 - **Where are my code and data stored?** Everything stays on your own computer. CCRemote does not run AI models or proxy APIs—official CLIs call models directly with your own account. LAN and Tailscale connections are end-to-end encrypted; the official managed relay only forwards traffic (HTTPS + encrypted tunnel, not end-to-end encrypted) and does not store conversation content.
 - **What works without signing in?** All local features (including WSL, quick commands, scheduled tasks, and delegation) plus LAN and Tailscale direct connect. Only Managed Remote Connection and Section 13 multi-machine features require an account.
-- **Need team or enterprise deployment?** Team features are disabled by default; contact us via [GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) ("Headless Node & Enterprise Inquiry") or email **support@ccremote.cc**.
+- **Need team or enterprise deployment?** Team features are disabled by default; contact us via [GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) ("Deployment & Self-Hosting Inquiry") or email **support@ccremote.cc**.
 - **Forgot your CCRemote account password?** Accounts collect no email or phone number and cannot be self-recovered (see end of Section 18).
 - **Is "Full access" safe?** It is not sandboxed—the agent can run arbitrary commands. Claude Code itself has no OS sandbox; its access tiers only control which operations ask for confirmation first.
 - **Does CCRemote edit my project files?** It only maintains an `@AGENTS.md` reference block in `CLAUDE.md` (Section 4.1). All other edits come from the AI agent itself.

@@ -1,5 +1,5 @@
-name: 节点申请与私有化咨询 / Headless Node & Self-Hosting Inquiry
-description: 申请无界面开发机离线安装包或咨询企业内网私有化部署 / Request headless node packages or inquire about enterprise self-hosting
+name: 部署与私有化咨询 / Deployment & Self-Hosting Inquiry
+description: 咨询无界面开发机部署、团队功能或企业内网私有化部署 / Inquire about headless node deployment, team features, or enterprise self-hosting
 title: "[Inquiry]: "
 labels: ["question"]
 body:
@@ -8,7 +8,7 @@ body:
     attributes:
       label: 咨询类型 / Inquiry Type
       options:
-        - 获取 Linux / macOS 无界面开发机离线安装包 (Headless Node Package)
+        - Linux / macOS 无界面开发机部署咨询 (Headless Node Setup)
         - 企业内网 Docker 私有化部署咨询 (Enterprise Self-Hosting)
         - 团队功能咨询 (Team Features)
         - 其他咨询 / Other

@@ -59,7 +59,7 @@
 | Windows 10 / 11（x64） | 主机 + 控制端；可登记 WSL 项目 | [CCRemote-latest-x64.exe](https://dl.ccremote.cc/windows/CCRemote-latest-x64.exe) |
 | macOS 12+（Apple 芯片） | 主机 + 控制端 | [CCRemote-latest-macOS-arm64.dmg](https://dl.ccremote.cc/macos/CCRemote-latest-macOS-arm64.dmg)。未公证，首次打开被拦截时到「系统设置 → 隐私与安全性」放行，或执行 `xattr -cr /Applications/CCRemote.app` |
 | Linux（x64） | 主机 + 控制端 | [.deb](https://dl.ccremote.cc/linux/CCRemote-latest-amd64.deb)（推荐，`sudo apt install ./CCRemote-latest-amd64.deb`）或 [AppImage](https://dl.ccremote.cc/linux/CCRemote-latest-x86_64.AppImage) |
-| Linux / macOS 服务器 | 无界面主机（`ccremote-node`，系统服务常驻） | 离线安装包，见[第 20 节](#20-无界面节点-ccremote-node) |
+| Linux / macOS 服务器 | 无界面主机（`ccremote-node`，系统服务常驻） | 一行安装：`curl -fsSL https://dl.ccremote.cc/node/install.sh \| sudo sh`，见[第 20 节](#20-无界面节点-ccremote-node) |
 | Android 8.0+ | 控制端 | [CCRemote-latest.apk](https://dl.ccremote.cc/android/CCRemote-latest.apk) |
 | iOS | 控制端 | [未签名 .ipa](https://dl.ccremote.cc/ios/CCRemote-latest-unsigned.ipa)，需用 SideStore / AltStore / Sideloadly 等自签名安装 |
 | 浏览器 / PWA | 控制端 | 打开主机提供的连接地址，见[第 3 节](#3-连接手机与浏览器) |
@@ -587,7 +587,7 @@ Agent 因用量上限中断时，在额度恢复后约 1 分钟自动在原对�
 
 | 项目 | 说明 |
 | --- | --- |
-| 「团队管理」分区 | 团队与多人共用相关功能，默认不对外开放；未开通的账号只会看到"暂不支持"的说明。有团队使用需求请通过 Issues「节点申请与私有化咨询」联系开发者。 |
+| 「团队管理」分区 | 团队与多人共用相关功能，默认不对外开放；未开通的账号只会看到"暂不支持"的说明。有团队使用需求请通过 Issues「部署与私有化咨询」联系开发者。 |
 | 「实验性功能」分区 | 仍在验证中的功能，默认关闭，行为可能随版本变化，本手册不提供说明。 |
 | 账号页的兑换码 | 注册时为选填；仅用于开发者发放的特定开通，个人日常使用不需要。 |
 
@@ -614,31 +614,29 @@ Agent 因用量上限中断时，在额度恢复后约 1 分钟自动在原对�
 在没有桌面的 Linux / macOS 服务器上以系统服务（`systemd` / `launchd`）常驻运行，作为主机或远程执行的执行电脑。它提供与电脑版相同的网页界面，默认端口 `18876`。
 
 **从零安装到跑通（5 步）**
-支持 Linux `x64`（默认服务用户 `ccremote`）与 macOS Apple Silicon（默认隐藏服务用户 `_ccremote`）。通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 申请对应平台离线安装包后按以下顺序执行（macOS 把下面 `ccremote` 替换为 `_ccremote`，校验命令改为 `shasum -a 256 -c`）：
+支持 Linux `x86_64`（默认服务用户 `ccremote`）与 macOS Apple Silicon（默认隐藏服务用户 `_ccremote`）。使用公网一行安装脚本完成安装或原地升级（自动识别架构、严格校验 `.sha256`，失败自动回滚；macOS 把下面 `ccremote` 替换为 `_ccremote`）：
 ```bash
-# 1. 校验并安装系统服务
-sha256sum -c ccremote-node-<版本>.tar.gz.sha256
-tar -xzf ccremote-node-<版本>.tar.gz
-sudo ./install.sh
+# 1. 一行安装或原地升级（可加 -s -- --dry-run 先演练、--verify-only 仅校验、--version <版本> 指定版本、--archive <本地包> 离线安装）
+curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
 # 2. 检查服务状态与环境
-sudo -u ccremote ccremote-node status
-sudo -u ccremote ccremote-node doctor
+cd / && sudo -u ccremote ccremote-node status
+cd / && sudo -u ccremote ccremote-node doctor
 
 # 3. 接入网络：登录官方账号开通远程（或多机协同），或开启 Tailscale / 自有 HTTPS 反代
-sudo -u ccremote ccremote-node account login
+cd / && sudo -u ccremote ccremote-node account login
 # 若走 Tailscale 直连：tailscale serve --bg http://127.0.0.1:18876
 
 # 4. 安装并登录 AI 工具
-sudo -u ccremote ccremote-node claude install
+cd / && sudo -u ccremote ccremote-node claude install
 # Linux 登录 Claude Code：sudo -iu ccremote "<claude路径>" auth login
 # Codex / Antigravity 也可在配对后打开节点网页界面一键安装并添加账号
 
 # 5. 配对客户端，或开启跨机远程调用 / 多机工作区
-sudo -u ccremote ccremote-node pair
-sudo -u ccremote ccremote-node peer-agent on
+cd / && sudo -u ccremote ccremote-node pair
+cd / && sudo -u ccremote ccremote-node peer-agent on
 ```
-管理命令需以服务用户执行，`--help` 查看完整用法。首次若尚未开通远程入口，也可先在管理机执行 `ssh -L 18876:127.0.0.1:18876 <服务器>` 后用本机浏览器打开节点控制台。
+管理命令需先 `cd /` 并以服务用户执行（避免服务用户无权访问当前工作目录），`--help` 查看完整用法。首次若尚未开通远程入口，也可先在管理机执行 `ssh -L 18876:127.0.0.1:18876 <服务器>` 后用本机浏览器打开节点控制台。
 
 **常用命令**
 
@@ -700,7 +698,7 @@ sudo -u ccremote ccremote-node peer-agent on
 
 - **代码和数据存在哪里？** 都在你自己的电脑上。CCRemote 不运行 AI、不转发 API，模型调用由官方 CLI 用你自己的账号完成；局域网与 Tailscale 直连全程端到端加密，官方中继免费体验仅转发流量（非端到端加密）、不保存对话内容。
 - **不登录账号能用什么？** 本机全部功能（含 WSL、快捷指令、定时任务、委派），以及局域网和 Tailscale 直连。只有官方远程连接和第 13 节的多电脑功能需要账号。
-- **有团队使用需求？** 团队功能默认不对外开放，请通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 选「节点申请与私有化咨询」，或在微信交流群联系开发者。
+- **有团队使用需求？** 团队功能默认不对外开放，请通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 选「部署与私有化咨询」，或在微信交流群联系开发者。
 - **忘记了 CCRemote 账号密码？** 账号不登记邮箱或手机号，无法自助找回，见第 18 节末尾。
 - **"完全访问"安全吗？** 它不是沙箱，Agent 可以执行任何命令。Claude Code 本身没有系统沙箱，它的权限档位只决定哪些操作要先问你。
 - **CCRemote 会改我的项目文件吗？** 只会在 `CLAUDE.md` 中维护一段 `@AGENTS.md` 引用（第 4.1 节）。其他修改都来自 Agent 本身。

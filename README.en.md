@@ -85,7 +85,7 @@ Go far beyond a cramped mobile SSH terminal: inspect **Git Graph** commit histor
 
 ### In Progress · Roadmap
 - `[Now Live]` **Desktop & Mobile Unified Multi-Machine Workspace**: Enabled by default on Desktop and available on Mobile to manage all your computers, WSL environments, and servers in one sidebar.
-- `[In Progress]` **Public One-Line Headless Node Installer**: One-command Linux / macOS `ccremote-node` installation and updates via signed `dl.ccremote.cc` channels (verified offline archives are available today).
+- `[Now Live]` **Public One-Line Headless Node Installer**: Live at `dl.ccremote.cc/node/install.sh` for Linux `x86_64` and macOS Apple Silicon with automatic SHA-256 verification and in-place upgrades.
 
 ---
 
@@ -113,30 +113,29 @@ All official client packages and `.sha256` checksums are published on [GitHub Re
 | **Android** | [Download `.apk` on Releases](https://github.com/ccremote-cc/ccremote/releases/latest) | Android 8.0+; allow installing unknown apps on first install; supports in-app auto-updates |
 | **iOS** | [Download Unsigned `.ipa` on Releases](https://github.com/ccremote-cc/ccremote/releases/latest) | Not on the App Store; self-sign via SideStore / AltStore / Sideloadly, or open your computer's address directly in iPhone Safari / PWA without installing |
 
-**Linux / macOS Headless Dev Nodes (`ccremote-node`)**: Supports Linux `x64` (service user `ccremote`) and macOS Apple Silicon (hidden service user `_ccremote`), running unattended via `systemd` / `launchd` (default port `18876`). Request an offline archive via [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose), then complete setup in 5 steps:
+**Linux / macOS Headless Dev Nodes (`ccremote-node`)**: Supports Linux `x86_64` (service user `ccremote`) and macOS Apple Silicon (hidden service user `_ccremote`), running unattended via `systemd` / `launchd` (default port `18876`). Set up from scratch in 5 steps with the one-line installer (auto-verifies `.sha256` and upgrades in place with auto-rollback when re-run):
 
 ```bash
-# 1. Verify and install (on macOS use: shasum -a 256 -c)
-sha256sum -c ccremote-node-<version>.tar.gz.sha256
-tar -xzf ccremote-node-<version>.tar.gz && sudo ./install.sh
+# 1. Install or upgrade in place (preview with -s -- --dry-run; offline tarball via --archive)
+curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
 # 2. Check health (Linux user: ccremote; macOS user: _ccremote)
-sudo -u ccremote ccremote-node status
-sudo -u ccremote ccremote-node doctor
+cd / && sudo -u ccremote ccremote-node status
+cd / && sudo -u ccremote ccremote-node doctor
 
 # 3. Connect: sign in for managed remote, or expose via Tailscale
-sudo -u ccremote ccremote-node account login
+cd / && sudo -u ccremote ccremote-node account login
 # (For Tailscale direct: tailscale serve --bg http://127.0.0.1:18876)
 
 # 4. Install Claude Code (Codex / Antigravity can also be installed & signed in via web UI)
-sudo -u ccremote ccremote-node claude install
+cd / && sudo -u ccremote ccremote-node claude install
 
 # 5. Pair a client or allow same-account computers to invoke this node's agents
-sudo -u ccremote ccremote-node pair
-sudo -u ccremote ccremote-node peer-agent on
+cd / && sudo -u ccremote ccremote-node pair
+cd / && sudo -u ccremote ccremote-node peer-agent on
 ```
 
-> Full CLI reference and first-time setup notes are in **[Feature Manual Section 20](./MANUAL.md#20-headless-node-ccremote-node)**.
+> Inspect [install.sh](https://dl.ccremote.cc/node/install.sh) or see full CLI reference and first-time setup notes in **[Feature Manual Section 20](./MANUAL.md#20-headless-node-ccremote-node)**.
 
 ---
 
@@ -149,7 +148,7 @@ CCRemote separates **Hosts** (hold your code and run official CLIs: Desktop app 
 | **1 computer + phone** (LAN or Tailscale) | Install **Desktop** | Not needed | Install **Android / iOS** or Browser & scan QR | No (free direct connect) |
 | **Remote from anywhere** (zero config) | Install **Desktop** & sign in | Not needed | App or Browser scan QR (auto LAN/remote switch) | Yes (free open signup) |
 | **Cross-machine agents & Multi-Machine Workspace** | Install **Desktop** & sign in | Install **Desktop** or `ccremote-node` (same account or join link) | Optional; connects to all machines via any entry host | Yes |
-| **24/7 headless server / Enterprise intranet** | Optional (any Desktop / Mobile / Web) | Offline `ccremote-node` (Enterprise Docker delivered by email) | `ccremote-node pair` QR or add to workspace | Optional by mode |
+| **24/7 headless server / Enterprise intranet** | Optional (any Desktop / Mobile / Web) | One-line `ccremote-node` installer (Enterprise Docker delivered by email) | `ccremote-node pair` QR or add to workspace | Optional by mode |
 
 **5-Minute First-Time Setup (Desktop + Phone)**:
 1. Install **CCRemote Desktop** on the computer holding your repos (architecture bounds: Windows / Linux `x64` only; macOS Apple Silicon M1+ only).
@@ -209,7 +208,7 @@ Plain SSH terminals work for shell commands, but managing long-running AI agent 
 
 ## Feedback & Inquiries
 
-> **Repository Note**: This public repository is the official release channel ([Releases](https://github.com/ccremote-cc/ccremote/releases)) and issue tracker ([GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose)) for CCRemote — including bug reports, feature requests, and headless node archive requests. For enterprise private deployment, direct support, or security vulnerability reports (see [SECURITY.md](./SECURITY.md)), email **support@ccremote.cc**.
+> **Repository Note**: This public repository is the official release channel ([Releases](https://github.com/ccremote-cc/ccremote/releases)) and issue tracker ([GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose)) for CCRemote — including bug reports, feature requests, and deployment feedback. For enterprise private deployment, direct support, or security vulnerability reports (see [SECURITY.md](./SECURITY.md)), email **support@ccremote.cc**.
 >
 > **Open-Source Roadmap**: Current releases remain actively maintained for daily use. In upcoming stages, we plan to gradually open-source selected core components to improve auditability and self-hosting flexibility — exact scope and updates will be shared here as they land. Feel free to **Star** the repo to follow along.
 >

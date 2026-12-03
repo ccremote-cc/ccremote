@@ -85,7 +85,7 @@ Agent 正在执行长任务时无需苦等或强制中断重来：继续发送�
 
 ### 开发中 · Roadmap
 - `[已正式上线]` **桌面端与手机端多机合并工作区**：电脑版默认常开，手机端同步支持，在一个侧栏统一管理所有电脑、WSL 与服务器的项目和通用对话。
-- `[开发中]` **无界面开发机公网一行安装脚本**：通过 `dl.ccremote.cc` 签名通道提供 Linux / macOS `ccremote-node` 一行命令安装与升级（当前已提供含 SHA-256 校验的离线安装包）。
+- `[已正式上线]` **无界面开发机公网一行安装脚本**：已通过 `dl.ccremote.cc/node/install.sh` 正式发布，支持 Linux `x86_64` 与 macOS Apple Silicon 一行命令安装、SHA-256 自动校验与原地升级。
 
 ---
 
@@ -113,30 +113,29 @@ Agent 正在执行长任务时无需苦等或强制中断重来：继续发送�
 | **Android 手机端** | [前往 Releases 下载 `.apk`](https://github.com/ccremote-cc/ccremote/releases/latest) | 支持 Android 8.0+；首次安装需允许「未知来源应用」，装好后支持应用内自动更新 |
 | **iOS 手机端** | [前往 Releases 下载未签名 `.ipa`](https://github.com/ccremote-cc/ccremote/releases/latest) | 未上架 App Store，需 SideStore / AltStore / Sideloadly 自签名安装；也可直接用 iPhone Safari（或添加到主屏幕 PWA）免安装打开电脑地址使用 |
 
-**Linux / macOS 无界面开发机（`ccremote-node`）**：支持 Linux `x64`（服务用户 `ccremote`）与 macOS Apple Silicon（隐藏服务用户 `_ccremote`），以 `systemd` / `launchd` 系统服务常驻运行（默认端口 `18876`）。公网一行安装脚本上线前，通过 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 申请离线安装包后按以下 5 步完成部署：
+**Linux / macOS 无界面开发机（`ccremote-node`）**：支持 Linux `x86_64`（服务用户 `ccremote`）与 macOS Apple Silicon（隐藏服务用户 `_ccremote`），以 `systemd` / `launchd` 系统服务常驻运行（默认端口 `18876`）。按以下 5 步一行脚本从零完成部署（自动校验 `.sha256`，重复执行可原地升级，失败自动回滚）：
 
 ```bash
-# 1. 校验并安装（macOS 校验改用 shasum -a 256 -c）
-sha256sum -c ccremote-node-<版本>.tar.gz.sha256
-tar -xzf ccremote-node-<版本>.tar.gz && sudo ./install.sh
+# 1. 一行安装或原地升级（可先加 -s -- --dry-run 演练，离线包用 --archive）
+curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
 # 2. 检查状态（Linux 服务用户为 ccremote，macOS 为 _ccremote）
-sudo -u ccremote ccremote-node status
-sudo -u ccremote ccremote-node doctor
+cd / && sudo -u ccremote ccremote-node status
+cd / && sudo -u ccremote ccremote-node doctor
 
 # 3. 接入网络：登录官方账号开通远程，或开启 Tailscale 直连
-sudo -u ccremote ccremote-node account login
+cd / && sudo -u ccremote ccremote-node account login
 # （Tailscale 直连：tailscale serve --bg http://127.0.0.1:18876）
 
 # 4. 安装 Claude Code（Codex / Antigravity 也可配对后在节点网页界面一键安装并登录）
-sudo -u ccremote ccremote-node claude install
+cd / && sudo -u ccremote ccremote-node claude install
 
 # 5. 生成配对二维码，或允许同账号主机远程调用本节点 Agent
-sudo -u ccremote ccremote-node pair
-sudo -u ccremote ccremote-node peer-agent on
+cd / && sudo -u ccremote ccremote-node pair
+cd / && sudo -u ccremote ccremote-node peer-agent on
 ```
 
-> 完整 CLI 命令与首次配置细节见 **[功能手册第 20 节](./MANUAL.zh-CN.md#20-无界面节点-ccremote-node)**。
+> 可查阅 [install.sh 脚本源码](https://dl.ccremote.cc/node/install.sh)；完整 CLI 命令与首次配置细节见 **[功能手册第 20 节](./MANUAL.zh-CN.md#20-无界面节点-ccremote-node)**。
 
 ---
 
@@ -149,7 +148,7 @@ CCRemote 区分两类角色：**主机**（保存代码并运行官方 CLI：电
 | **单台电脑 + 手机**（同 Wi-Fi 或 Tailscale） | 装对应系统 **电脑版** | 不需要 | 装 **Android / iOS** 或浏览器扫码 | 不需要（免费直连） |
 | **出门随时连回电脑**（免配网络） | 装 **电脑版** 并登录 CCRemote 账号 | 不需要 | 装手机 App 或浏览器扫码（局域网与远程自动切换） | 需要（免费开放注册） |
 | **跨机远程对话 & 多机工作区** | 装 **电脑版** 并登录账号 | 装 **电脑版** 或 `ccremote-node`（同账号或加入链接） | 可选；连任一入口电脑即可管理全部机器 | 需要 |
-| **24/7 无界面服务器 / 企业内网** | 可选（桌面 / 手机 / 浏览器皆可操控） | 装离线 `ccremote-node`（企业后端邮件获取 Docker 包） | `ccremote-node pair` 扫码或加入多机侧栏 | 按连接方式可选 |
+| **24/7 无界面服务器 / 企业内网** | 可选（桌面 / 手机 / 浏览器皆可操控） | 装 `ccremote-node`（一行脚本安装；企业后端邮件获取 Docker 包） | `ccremote-node pair` 扫码或加入多机侧栏 | 按连接方式可选 |
 
 **5 分钟从零跑通（主力电脑 + 手机）**：
 1. 在存放代码的电脑上安装 **CCRemote 电脑版**（注意架构：Windows / Linux 仅支持 `x64`，macOS 仅支持 Apple Silicon M 系列）。
@@ -209,7 +208,7 @@ SSH 终端适合敲命令，但在手机或跨多台电脑并行管理多个 AI 
 
 ## 问题反馈与交流
 
-> **仓库说明**：本仓库为 **CCRemote 官方公开门面仓**，集中发布版本更新说明（[Releases](https://github.com/ccremote-cc/ccremote/releases)）并跟进 Bug 反馈、功能建议与无界面节点离线包申请（[GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose)）。企业内网私有化部署、商务合作与安全漏洞报告（详见 [SECURITY.md](./SECURITY.md)）请直接发邮件至 **support@ccremote.cc**。
+> **仓库说明**：本仓库为 **CCRemote 官方公开门面仓**，集中发布版本更新说明（[Releases](https://github.com/ccremote-cc/ccremote/releases)）并跟进 Bug 反馈、功能建议与节点部署交流（[GitHub Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose)）。企业内网私有化部署、商务合作与安全漏洞报告（详见 [SECURITY.md](./SECURITY.md)）请直接发邮件至 **support@ccremote.cc**。
 >
 > **开源与演进说明**：当前版本持续稳定维护，可放心用于日常工作。下一阶段我们计划逐步开源部分核心组件，进一步提升安全可审计性与自托管能力；具体开源范围与进展会随版本同步公布，欢迎 **Star** 关注。
 >
