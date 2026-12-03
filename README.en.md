@@ -113,26 +113,26 @@ All official client packages and `.sha256` checksums are published on [GitHub Re
 | **Android** | [Download `.apk` on Releases](https://github.com/ccremote-cc/ccremote/releases/latest) | Android 8.0+; allow installing unknown apps on first install; supports in-app auto-updates |
 | **iOS** | [Download Unsigned `.ipa` on Releases](https://github.com/ccremote-cc/ccremote/releases/latest) | Not on the App Store; self-sign via SideStore / AltStore / Sideloadly, or open your computer's address directly in iPhone Safari / PWA without installing |
 
-**Linux / macOS Headless Dev Nodes (`ccremote-node`)**: Supports Linux `x86_64` (service user `ccremote`) and macOS Apple Silicon (hidden service user `_ccremote`), running unattended via `systemd` / `launchd` (default port `18876`). Set up from scratch in 5 steps with the one-line installer (auto-verifies `.sha256` and upgrades in place with auto-rollback when re-run):
+**Linux / macOS Headless Dev Nodes (`ccremote-node`)**: Supports Linux `x86_64` and macOS Apple Silicon, running unattended via `systemd` / `launchd` (default port `18876`, identical management commands across both platforms). Set up from scratch in 5 steps with the one-line installer (auto-verifies `.sha256` and upgrades in place with auto-rollback when re-run):
 
 ```bash
 # 1. Install or upgrade in place (preview with -s -- --dry-run; offline tarball via --archive)
 curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
-# 2. Check health (Linux user: ccremote; macOS user: _ccremote)
-cd / && sudo -u ccremote ccremote-node status
-cd / && sudo -u ccremote ccremote-node doctor
+# 2. Check service health
+sudo ccremote-node status
+sudo ccremote-node doctor
 
 # 3. Connect: sign in for managed remote, or expose via Tailscale
-cd / && sudo -u ccremote ccremote-node account login
+sudo ccremote-node account login
 # (For Tailscale direct: tailscale serve --bg http://127.0.0.1:18876)
 
 # 4. Install Claude Code (Codex / Antigravity can also be installed & signed in via web UI)
-cd / && sudo -u ccremote ccremote-node claude install
+sudo ccremote-node claude install
 
 # 5. Pair a client or allow same-account computers to invoke this node's agents
-cd / && sudo -u ccremote ccremote-node pair
-cd / && sudo -u ccremote ccremote-node peer-agent on
+sudo ccremote-node pair
+sudo ccremote-node peer-agent on
 ```
 
 > Inspect [install.sh](https://dl.ccremote.cc/node/install.sh) or see full CLI reference and first-time setup notes in **[Feature Manual Section 20](./MANUAL.md#20-headless-node-ccremote-node)**.

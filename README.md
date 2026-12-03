@@ -113,26 +113,26 @@ Agent 正在执行长任务时无需苦等或强制中断重来：继续发送�
 | **Android 手机端** | [前往 Releases 下载 `.apk`](https://github.com/ccremote-cc/ccremote/releases/latest) | 支持 Android 8.0+；首次安装需允许「未知来源应用」，装好后支持应用内自动更新 |
 | **iOS 手机端** | [前往 Releases 下载未签名 `.ipa`](https://github.com/ccremote-cc/ccremote/releases/latest) | 未上架 App Store，需 SideStore / AltStore / Sideloadly 自签名安装；也可直接用 iPhone Safari（或添加到主屏幕 PWA）免安装打开电脑地址使用 |
 
-**Linux / macOS 无界面开发机（`ccremote-node`）**：支持 Linux `x86_64`（服务用户 `ccremote`）与 macOS Apple Silicon（隐藏服务用户 `_ccremote`），以 `systemd` / `launchd` 系统服务常驻运行（默认端口 `18876`）。按以下 5 步一行脚本从零完成部署（自动校验 `.sha256`，重复执行可原地升级，失败自动回滚）：
+**Linux / macOS 无界面开发机（`ccremote-node`）**：支持 Linux `x86_64` 与 macOS Apple Silicon，以 `systemd` / `launchd` 系统服务常驻运行（默认端口 `18876`，全平台管理命令一致，无需区分服务用户）。按以下 5 步一行脚本从零完成部署（自动校验 `.sha256`，重复执行可原地升级，失败自动回滚）：
 
 ```bash
 # 1. 一行安装或原地升级（可先加 -s -- --dry-run 演练，离线包用 --archive）
 curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
-# 2. 检查状态（Linux 服务用户为 ccremote，macOS 为 _ccremote）
-cd / && sudo -u ccremote ccremote-node status
-cd / && sudo -u ccremote ccremote-node doctor
+# 2. 检查服务状态与环境
+sudo ccremote-node status
+sudo ccremote-node doctor
 
 # 3. 接入网络：登录官方账号开通远程，或开启 Tailscale 直连
-cd / && sudo -u ccremote ccremote-node account login
+sudo ccremote-node account login
 # （Tailscale 直连：tailscale serve --bg http://127.0.0.1:18876）
 
 # 4. 安装 Claude Code（Codex / Antigravity 也可配对后在节点网页界面一键安装并登录）
-cd / && sudo -u ccremote ccremote-node claude install
+sudo ccremote-node claude install
 
 # 5. 生成配对二维码，或允许同账号主机远程调用本节点 Agent
-cd / && sudo -u ccremote ccremote-node pair
-cd / && sudo -u ccremote ccremote-node peer-agent on
+sudo ccremote-node pair
+sudo ccremote-node peer-agent on
 ```
 
 > 可查阅 [install.sh 脚本源码](https://dl.ccremote.cc/node/install.sh)；完整 CLI 命令与首次配置细节见 **[功能手册第 20 节](./MANUAL.zh-CN.md#20-无界面节点-ccremote-node)**。

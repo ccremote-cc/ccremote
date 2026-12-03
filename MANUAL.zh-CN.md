@@ -614,29 +614,28 @@ Agent 因用量上限中断时，在额度恢复后约 1 分钟自动在原对�
 在没有桌面的 Linux / macOS 服务器上以系统服务（`systemd` / `launchd`）常驻运行，作为主机或远程执行的执行电脑。它提供与电脑版相同的网页界面，默认端口 `18876`。
 
 **从零安装到跑通（5 步）**
-支持 Linux `x86_64`（默认服务用户 `ccremote`）与 macOS Apple Silicon（默认隐藏服务用户 `_ccremote`）。使用公网一行安装脚本完成安装或原地升级（自动识别架构、严格校验 `.sha256`，失败自动回滚；macOS 把下面 `ccremote` 替换为 `_ccremote`）：
+支持 Linux `x86_64` 与 macOS Apple Silicon（全平台命令一致，无需区分服务用户）。使用公网一行安装脚本完成安装或原地升级（自动识别架构、严格校验 `.sha256`，失败自动回滚）：
 ```bash
 # 1. 一行安装或原地升级（可加 -s -- --dry-run 先演练、--verify-only 仅校验、--version <版本> 指定版本、--archive <本地包> 离线安装）
 curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
 # 2. 检查服务状态与环境
-cd / && sudo -u ccremote ccremote-node status
-cd / && sudo -u ccremote ccremote-node doctor
+sudo ccremote-node status
+sudo ccremote-node doctor
 
 # 3. 接入网络：登录官方账号开通远程（或多机协同），或开启 Tailscale / 自有 HTTPS 反代
-cd / && sudo -u ccremote ccremote-node account login
+sudo ccremote-node account login
 # 若走 Tailscale 直连：tailscale serve --bg http://127.0.0.1:18876
 
 # 4. 安装并登录 AI 工具
-cd / && sudo -u ccremote ccremote-node claude install
-# Linux 登录 Claude Code：sudo -iu ccremote "<claude路径>" auth login
-# Codex / Antigravity 也可在配对后打开节点网页界面一键安装并添加账号
+sudo ccremote-node claude install
+# 配对后可直接在节点网页界面登录账号（Linux 命令行登录 Claude Code：sudo -iu ccremote "<claude路径>" auth login）
 
 # 5. 配对客户端，或开启跨机远程调用 / 多机工作区
-cd / && sudo -u ccremote ccremote-node pair
-cd / && sudo -u ccremote ccremote-node peer-agent on
+sudo ccremote-node pair
+sudo ccremote-node peer-agent on
 ```
-管理命令需先 `cd /` 并以服务用户执行（避免服务用户无权访问当前工作目录），`--help` 查看完整用法。首次若尚未开通远程入口，也可先在管理机执行 `ssh -L 18876:127.0.0.1:18876 <服务器>` 后用本机浏览器打开节点控制台。
+管理命令统一使用 `sudo ccremote-node ...` 执行（`--help` 查看完整用法）。首次若尚未开通远程入口，也可先在管理机执行 `ssh -L 18876:127.0.0.1:18876 <服务器>` 后用本机浏览器打开节点控制台。
 
 **常用命令**
 

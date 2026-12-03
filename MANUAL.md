@@ -611,29 +611,28 @@ You can also email **support@ccremote.cc** (preferred for security vulnerability
 Runs as an always-on system service (`systemd` / `launchd`) on Linux or macOS servers without a GUI, acting as a standalone host or remote execution target. Serves the same web interface as desktop on default port `18876`.
 
 **5-Step First-Time Setup**
-Supports Linux `x86_64` (default service user `ccremote`) and macOS Apple Silicon (hidden service user `_ccremote`). Install or upgrade in place with the public one-line script (auto-detects architecture, verifies `.sha256`, and auto-rolls back on failure; on macOS replace `ccremote` with `_ccremote`):
+Supports Linux `x86_64` and macOS Apple Silicon with identical management commands across both platforms. Install or upgrade in place with the public one-line script (auto-detects architecture, verifies `.sha256`, and auto-rolls back on failure):
 ```bash
 # 1. Install or upgrade in place (options via -s --: --dry-run, --verify-only, --version <ver>, --archive <local.tar.gz>)
 curl -fsSL https://dl.ccremote.cc/node/install.sh | sudo sh
 
 # 2. Check service status and environment
-cd / && sudo -u ccremote ccremote-node status
-cd / && sudo -u ccremote ccremote-node doctor
+sudo ccremote-node status
+sudo ccremote-node doctor
 
 # 3. Configure connectivity: managed remote/multi-machine or Tailscale / custom HTTPS
-cd / && sudo -u ccremote ccremote-node account login
+sudo ccremote-node account login
 # (For Tailscale direct: tailscale serve --bg http://127.0.0.1:18876)
 
 # 4. Install & sign in to AI CLIs
-cd / && sudo -u ccremote ccremote-node claude install
-# Linux Claude login: sudo -iu ccremote "<claude-path>" auth login
-# Codex & Antigravity can also be installed and signed in from the node's web UI after pairing
+sudo ccremote-node claude install
+# Sign in from the node's web UI after pairing (or Linux CLI login: sudo -iu ccremote "<claude-path>" auth login)
 
 # 5. Pair a client or enable cross-machine remote execution
-cd / && sudo -u ccremote ccremote-node pair
-cd / && sudo -u ccremote ccremote-node peer-agent on
+sudo ccremote-node pair
+sudo ccremote-node peer-agent on
 ```
-Run `cd /` first and execute management commands as the service user (avoids `getcwd` permission errors); pass `--help` for full usage. Before setting up a remote route, you can access the node's web UI locally via `ssh -L 18876:127.0.0.1:18876 <server>`.
+Run management commands with `sudo ccremote-node ...` (pass `--help` for full usage). Before setting up a remote route, you can access the node's web UI locally via `ssh -L 18876:127.0.0.1:18876 <server>`.
 
 **Common Commands**
 
