@@ -217,7 +217,7 @@ Plain SSH terminals work for shell commands, but managing long-running AI agent 
 ### WeChat Group (Chinese)
 
 <p align="center">
-  <img src="./assets/wechat-group.jpg" width="240" alt="CCRemote WeChat group QR code" />
+  <img src="./assets/wechat-group.png" width="240" alt="CCRemote WeChat group QR code" />
 </p>
 
 > Chinese-speaking users can scan the QR code to join the CCRemote WeChat group. The code is refreshed every 7 days; if it has expired, please check back later or leave a note in [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose). Never share passwords, tokens, or pairing QR codes in the group.

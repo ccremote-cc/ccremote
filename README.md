@@ -219,7 +219,7 @@ SSH 终端适合敲命令，但在手机或跨多台电脑并行管理多个 AI 
 扫码加入 CCRemote 微信交流群，交流使用经验、反馈问题、了解新版本动态。
 
 <p align="center">
-  <img src="./assets/wechat-group.jpg" width="240" alt="CCRemote 微信交流群二维码" />
+  <img src="./assets/wechat-group.png" width="240" alt="CCRemote 微信交流群二维码" />
 </p>
 
 > 群二维码每 7 天更新一次；如果扫码提示已过期，请稍后再来查看，或在 [Issues](https://github.com/ccremote-cc/ccremote/issues/new/choose) 中留言提醒。请勿在群内发送密码、令牌、配对二维码等敏感信息；需要长期跟踪的问题请提交 Issue。
